@@ -1,3 +1,4 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_systemd
 
 Bazel-idiomatic systemd unit provisioning: typed rules that render unit
@@ -21,16 +22,16 @@ layer tar is built by a small deterministic tool (sorted entries,
 
 ## Install
 
-`.bazelrc`:
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
 
 ```
-common --registry=https://registry.fastverk.com/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 ```
 
-`MODULE.bazel`:
+Then in `MODULE.bazel`:
 
-```python
+```starlark
 bazel_dep(name = "rules_systemd", version = "0.0.1")
 ```
 
